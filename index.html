@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Love You 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      color: #fff;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    }
+
+    p {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+
+    .from {
+      font-size: 1.2em;
+      font-style: italic;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: floatUp 5s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(-45deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(-45deg); opacity: 0; }
+    }
+
+    #inputContainer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 1.2em;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1.2em;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      background: #ff4b5c;
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff2d3c;
+    }
+
+    #message {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="inputContainer">
+    <h1>Hello! Knowles has something for you 💖</h1>
+    <p>Enter your name to see your special message:</p>
+    <input type="text" id="nameInput" placeholder="Your name here">
+    <button onclick="showMessage()">Submit</button>
+  </div>
+
+  <div id="message">
+    <h1>I Love You 💖</h1>
+    <p id="personalMessage"></p>
+    <p class="from">From Knowles Tanya Sigu</p>
+  </div>
+
+  <script>
+    function showMessage() {
+      const name = document.getElementById('nameInput').value.trim();
+      if (name === "") {
+        alert("Please enter your name first!");
+        return;
+      }
+
+      document.getElementById('inputContainer').style.display = 'none';
+      document.getElementById('message').style.display = 'block';
+
+      document.getElementById('personalMessage').textContent = `${name}, you are so special to me!`;
+
+      // Create floating hearts
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
